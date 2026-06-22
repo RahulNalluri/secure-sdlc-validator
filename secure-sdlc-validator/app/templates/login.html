@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block login_content %}
+<main class="login-screen">
+  <section class="login-hero">
+    <div class="brand brand-large"><span class="brand-mark"><i data-lucide="shield-check"></i></span><span>Secure SDLC<strong>Validator</strong></span></div>
+    <div><p class="eyebrow">Pre-deployment assurance</p><h1>Know what blocks release before release day.</h1><p>Inspect source archives and API endpoints with explainable, local security rules.</p></div>
+    <div class="assurance-strip"><span><i data-lucide="lock-keyhole"></i> Local data</span><span><i data-lucide="badge-check"></i> Explainable rules</span><span><i data-lucide="file-down"></i> Portable reports</span></div>
+  </section>
+  <section class="login-panel">
+    <div class="login-card">
+      <h2>Welcome back</h2><p>Sign in to your validation workspace.</p>
+      {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="alert alert-{{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label for="email">Email</label><input class="form-control" id="email" type="email" name="email" value="admin@example.com" required autocomplete="username">
+        <label for="password">Password</label><input class="form-control" id="password" type="password" name="password" required autocomplete="current-password">
+        <button class="btn btn-success w-100" type="submit"><i data-lucide="log-in"></i> Sign in</button>
+      </form>
+      <div class="demo-credentials"><strong>Local admin</strong><span>admin@example.com / admin123</span></div>
+    </div>
+  </section>
+</main>
+{% endblock %}

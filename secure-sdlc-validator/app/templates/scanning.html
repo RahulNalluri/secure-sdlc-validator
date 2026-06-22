@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Scan {{ scan.id }}</p><h1>Finalizing validation</h1><p>{{ scan.project_name or 'Security target' }} has been assessed. Preparing the report view.</p></div></div>
+<div class="progress-steps" data-report-url="{{ url_for('reports.report', scan_id=scan.id) }}">{% for step in ['Secure Coding','Dependencies','Authentication','Authorization','API Security','Vulnerabilities','Report'] %}<div class="step"><span>{{ loop.index }}</span><p>{{ step }}</p></div>{% endfor %}</div>
+<pre class="terminal" id="scanTerminal" aria-live="polite">&gt; Initializing validation profile...</pre>
+{% endblock %}

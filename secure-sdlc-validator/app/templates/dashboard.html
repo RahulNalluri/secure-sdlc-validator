@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Validation overview</p><h1>Dashboard</h1><p>Release posture across your latest project and API scans.</p></div><a class="btn btn-success" href="{{ url_for('scans.new_scan') }}"><i data-lucide="scan-line"></i> New scan</a></div>
+<div class="stat-grid">
+  <article class="metric-card"><span>Total scans</span><strong>{{ stats.total }}</strong><small>Recorded validations</small></article>
+  <article class="metric-card success"><span>Passed</span><strong>{{ stats.passed }}</strong><small>Ready for review</small></article>
+  <article class="metric-card warning"><span>Warnings</span><strong>{{ stats.warnings }}</strong><small>Require attention</small></article>
+  <article class="metric-card danger"><span>Failed</span><strong>{{ stats.failed }}</strong><small>Release blockers</small></article>
+</div>
+<div class="insight-strip"><div><i data-lucide="shield-alert"></i><span><strong>{{ stats.open_findings }}</strong> open findings</span></div><div><span class="severity severity-critical">{{ stats.critical_findings }} critical</span><span class="severity severity-high">{{ stats.high_findings }} high</span></div></div>
+<div class="dashboard-grid">
+  <section class="panel"><div class="panel-head"><div><p class="eyebrow">Latest activity</p><h2>Recent scans</h2></div><a href="{{ url_for('scans.history') }}">View all</a></div>
+    <div class="scan-list">{% for scan in scans %}<a href="{{ url_for('reports.report', scan_id=scan.id) }}" class="scan-row"><span class="scan-type-icon"><i data-lucide="{{ 'globe-2' if scan.project_type == 'api' else 'folder-code' }}"></i></span><span class="scan-copy"><strong>{{ scan.project_name }}</strong><small>{{ scan.scan_type }} / {{ scan.started_at|format_date }}</small></span><span class="score-compact">{{ scan.score }}</span><span class="badge status-{{ scan.status|lower }}">{{ scan.status }}</span></a>{% else %}<div class="empty-copy">No scans yet. Run your first validation.</div>{% endfor %}</div>
+  </section>
+  <section class="panel chart-panel"><div class="panel-head"><div><p class="eyebrow">Last seven scans</p><h2>Security score trend</h2></div></div><div class="chart-wrap"><canvas id="trendChart" data-labels='{{ stats.trend_labels|tojson }}' data-scores='{{ stats.trend_scores|tojson }}'></canvas></div></section>
+</div>
+{% endblock %}

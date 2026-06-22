@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% macro error_body() %}<div class="empty-state"><i data-lucide="triangle-alert"></i><h1>{{ code }}</h1><p>{{ message }}</p>{% if session.get('user_id') %}<a class="btn btn-success" href="{{ url_for('dashboard.dashboard') }}">Return to dashboard</a>{% else %}<a class="btn btn-success" href="{{ url_for('auth.login') }}">Return to sign in</a>{% endif %}</div>{% endmacro %}
+{% block content %}{{ error_body() }}{% endblock %}
+{% block login_content %}<main class="login-screen"><section class="login-hero"><div class="brand brand-large"><span class="brand-mark"><i data-lucide="shield-alert"></i></span><span>Secure SDLC<strong>Validator</strong></span></div></section><section class="login-panel">{{ error_body() }}</section></main>{% endblock %}

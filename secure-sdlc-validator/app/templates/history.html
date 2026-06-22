@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="history-head">
+  <div class="page-title">
+    <h1>Scan History</h1>
+    <p>Review previous project and API scans.</p>
+  </div>
+  <div class="history-actions">
+    <input class="form-control" id="historySearch" placeholder="Search projects, targets, or types...">
+    <select class="form-select" id="statusFilter">
+      <option value="">All Status</option>
+      <option>Passed</option>
+      <option>Warning</option>
+      <option>Failed</option>
+    </select>
+  </div>
+</div>
+
+<section class="panel">
+  <table class="table align-middle history-table" id="historyTable">
+    <thead>
+      <tr>
+        <th>Project / API</th>
+        <th>Type</th>
+        <th>Date</th>
+        <th>Score</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for scan in scans %}
+      <tr data-status="{{ scan.status }}">
+        <td>
+          <strong>{{ scan.project_name }}</strong>
+          <small class="d-block text-muted">{{ scan.target }}</small>
+        </td>
+        <td>{{ scan.scan_type }}</td>
+        <td>{{ scan.started_at|format_date }}</td>
+        <td>{{ scan.score }}/100</td>
+        <td>
+          <span class="badge status-{{ scan.status|lower }}">
+            {{ scan.status }}
+          </span>
+        </td>
+        <td>
+          <a class="btn btn-sm btn-outline-dark" href="{{ url_for('reports.report', scan_id=scan.id) }}">
+            View Report
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
